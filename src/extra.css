@@ -41,3 +41,33 @@
 @media (max-width:1050px){.detail-grid{grid-template-columns:minmax(0,1fr) minmax(300px,38%);gap:42px}.detail-hero h1{font-size:clamp(48px,6vw,64px)}}
 @media (max-width:700px){.detail-hero{padding:58px 0 64px}.detail-grid{display:block}.detail-hero .eyebrow{margin-top:28px}.detail-hero h1{font-size:clamp(42px,12vw,54px);line-height:1.04}.detail-hero p{font-size:16px;line-height:1.6}.detail-actions{display:grid;grid-template-columns:1fr;margin-top:24px}.detail-actions .button{width:100%;justify-content:center}.price-panel{margin-top:34px;padding:26px}.price-panel>strong{font-size:40px}}
 @media (prefers-reduced-motion:reduce){.detail-hero .container>div:first-child,.price-panel{animation:none}.detail-actions .button{transition:none}}
+
+/* Approved course-registration direction: navy editorial hero with restrained cyan accents. */
+.detail-hero{background:#0c2944;color:#fff;padding:94px 0 98px}
+.detail-hero:before{content:""!important;inset:auto -12% -82% auto;width:76%;height:125%;opacity:1;background:transparent;border:1px solid #2e8bb455;border-radius:50%;mask-image:none;box-shadow:0 0 0 1px #1c709544,0 0 0 34px #1c709522;pointer-events:none}
+.detail-hero:after{content:""!important;position:absolute;inset:auto 10% -68% auto;width:55%;height:105%;border:0;border-radius:50%;background:radial-gradient(ellipse at center,#18a7ce1c 0,transparent 68%);pointer-events:none}
+.detail-hero .container{max-width:1240px}
+.detail-hero .back-link{display:none}
+.detail-hero .eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 38px;padding:12px 22px;border:1px solid #91d7e255;border-radius:999px;color:#fff;font-size:13px;letter-spacing:.18em;font-weight:700;text-transform:uppercase}
+.detail-hero .eyebrow:before{content:"";width:22px;height:18px;background:linear-gradient(90deg,#19b8d8 0 28%,transparent 28% 37%,#19b8d8 37% 65%,transparent 65% 74%,#19b8d8 74%);clip-path:polygon(0 45%,28% 45%,28% 15%,38% 15%,38% 45%,65% 45%,65% 0,75% 0,75% 45%,100% 45%,100% 100%,0 100%)}
+.detail-hero h1{max-width:720px;margin:0 0 24px;color:#fff;font-size:clamp(52px,5.6vw,78px);line-height:.98;letter-spacing:-.065em}
+.detail-hero h1:after{content:"";display:block;width:82px;height:6px;margin-top:28px;border-radius:999px;background:#18c2dc}
+.detail-hero p{max-width:650px;margin:0;color:#edf5f8;font-size:19px;line-height:1.55}
+.detail-actions{margin-top:38px;gap:22px}
+.detail-actions .primary{min-height:60px;padding:0 34px;border-radius:999px;background:#78e3f1;color:#0c2944;box-shadow:none;font-weight:800}
+.detail-actions .primary:hover{background:#a0edf5;color:#0c2944;transform:translateY(-2px)}
+.detail-actions .ghost{min-height:60px;padding:0 32px;border:1px solid #d7edf355;border-radius:999px;background:transparent;color:#fff}
+.detail-actions .ghost:hover{border-color:#78e3f1;background:#ffffff0d;color:#fff;transform:translateY(-2px)}
+.price-panel{z-index:1;background:#f8fbfc;color:#193d62;border:0;border-radius:26px;padding:40px 44px;box-shadow:0 24px 55px #061a2b55}
+.price-panel>span:first-child{margin-bottom:22px;color:#70879b;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.price-panel>strong{font-size:clamp(42px,4.4vw,60px);color:#0c2944}
+.price-panel s{display:inline-block;margin-top:22px;color:#7d91a1;font-size:19px}
+.price-panel small{display:inline-block;margin:0 0 0 18px;padding:9px 16px;border-radius:999px;background:#cceff5;color:#173d5b;font-size:14px;font-weight:700;vertical-align:middle}
+.price-panel .installment{margin-top:28px;padding-top:22px;border-top:1px solid #d7e3e8;color:#6e8597}
+.price-panel .installment b{font-size:16px}
+.price-panel .next-cohort{position:relative;margin-top:28px;padding:30px 0 0 64px;border-top:1px solid #d7e3e8}
+.price-panel .next-cohort:before{content:"";position:absolute;left:2px;top:32px;width:25px;height:25px;border:3px solid #193d62;border-radius:5px;background:linear-gradient(#193d62 0 4px,transparent 4px)}
+.price-panel .next-cohort:after{content:"";position:absolute;left:8px;top:27px;width:4px;height:8px;border-radius:3px;background:#193d62;box-shadow:12px 0 #193d62}
+.price-panel .next-cohort span{color:#70879b;font-size:14px}
+.price-panel .next-cohort b{margin-top:5px;color:#193d62;font-size:18px}
+@media (max-width:700px){.detail-hero{padding:64px 0 70px}.detail-hero .eyebrow{margin-bottom:28px;padding:10px 14px;font-size:10px;letter-spacing:.12em}.detail-hero h1{font-size:clamp(44px,12vw,58px)}.detail-hero h1:after{margin-top:22px}.detail-hero p{font-size:17px}.detail-actions{margin-top:28px}.price-panel{padding:30px 26px;border-radius:20px}.price-panel small{display:block;width:max-content;margin:12px 0 0}.price-panel .next-cohort{padding-left:54px}}
