@@ -42,6 +42,11 @@
 @media (max-width:700px){.detail-hero{padding:58px 0 64px}.detail-grid{display:block}.detail-hero .eyebrow{margin-top:28px}.detail-hero h1{font-size:clamp(42px,12vw,54px);line-height:1.04}.detail-hero p{font-size:16px;line-height:1.6}.detail-actions{display:grid;grid-template-columns:1fr;margin-top:24px}.detail-actions .button{width:100%;justify-content:center}.price-panel{margin-top:34px;padding:26px}.price-panel>strong{font-size:40px}}
 @media (prefers-reduced-motion:reduce){.detail-hero .container>div:first-child,.price-panel{animation:none}.detail-actions .button{transition:none}}
 
+/* Keep registration dominant while making sharing a compact secondary action. */
+.detail-actions .primary{min-width:265px}
+.detail-actions .ghost{min-width:180px}
+@media (max-width:700px){.detail-actions .primary,.detail-actions .ghost{min-width:0}}
+
 /* Approved course-registration direction: navy editorial hero with restrained cyan accents. */
 .detail-hero{background:#0c2944;color:#fff;padding:94px 0 98px}
 .detail-hero:before{content:""!important;inset:auto -12% -82% auto;width:76%;height:125%;opacity:1;background:transparent;border:1px solid #2e8bb455;border-radius:50%;mask-image:none;box-shadow:0 0 0 1px #1c709544,0 0 0 34px #1c709522;pointer-events:none}
