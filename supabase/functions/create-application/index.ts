@@ -27,8 +27,12 @@ Deno.serve(async (request) => {
       const base = { headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' } }
       const confirmation = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: fromEmail, to: [email], reply_to: admissionsEmail, subject: `Registration received — ${course.title}`, text: [`Hi ${firstName},`, '', `We received your registration for ${course.title}.`, `Your registration reference is ${reference}.`, '', 'Our admissions team will follow up with the next steps. Payment is not being collected through the website at this stage.', '', 'If you need help, reply to this email or contact admissions@datasphereacademy.com.', '', 'Datasphere Academy'].join('\n') }) })
       confirmationSent = confirmation.ok
+      const confirmationBody = await confirmation.text()
+      console.log(JSON.stringify({ email_type: 'learner_confirmation', ok: confirmation.ok, status: confirmation.status, response: confirmationBody.slice(0, 500) }))
       const notification = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: fromEmail, to: [admissionsEmail], reply_to: email, subject: `New course registration — ${course.title}`, text: [`New registration received`, `Name: ${firstName} ${lastName}`, `Email: ${email}`, `Course: ${course.title}`, `Reference: ${reference}`, `WhatsApp: ${body.whatsapp || 'Not provided'}`, `Country: ${body.country || 'Not provided'}`, `Occupation: ${body.occupation || 'Not provided'}`, `Experience: ${body.experience_level || 'Not provided'}`].join('\n') }) })
       admissionsNotificationSent = notification.ok
+      const notificationBody = await notification.text()
+      console.log(JSON.stringify({ email_type: 'admissions_notification', ok: notification.ok, status: notification.status, response: notificationBody.slice(0, 500) }))
     }
     return new Response(JSON.stringify({ ...application, confirmation_sent: confirmationSent, admissions_notification_sent: admissionsNotificationSent }), { status: 201, headers: cors })
   } catch {
