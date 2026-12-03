@@ -20,16 +20,52 @@ Deno.serve(async (request) => {
     if (error) return new Response(JSON.stringify({ error: 'Unable to save application' }), { status: 400, headers: cors })
     const resendKey = Deno.env.get('RESEND_API_KEY')
     const fromEmail = Deno.env.get('FROM_EMAIL') || 'info@datasphereacademy.com'
+    const senderName = `Datasphere Academy <${fromEmail}>`
     const admissionsEmail = Deno.env.get('ADMISSIONS_NOTIFICATION_EMAIL') || 'admissions@datasphereacademy.com'
     let confirmationSent = false
     let admissionsNotificationSent = false
     if (resendKey) {
       const base = { headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' } }
-      const confirmation = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: fromEmail, to: [email], reply_to: admissionsEmail, subject: `Registration received — ${course.title}`, text: [`Hi ${firstName},`, '', `We received your registration for ${course.title}.`, `Your registration reference is ${reference}.`, '', 'Our admissions team will follow up with the next steps. Payment is not being collected through the website at this stage.', '', 'If you need help, reply to this email or contact admissions@datasphereacademy.com.', '', 'Datasphere Academy'].join('\n') }) })
+      const confirmationText = [
+        `Hello ${firstName},`,
+        '',
+        'Thank you for registering with Datasphere Academy.',
+        '',
+        `We have received your registration for ${course.title}.`,
+        `Registration reference: ${reference}`,
+        '',
+        'What happens next:',
+        '1. Our admissions team will review your registration.',
+        '2. We will contact you to confirm the next steps, cohort information and payment instructions.',
+        '3. Your place will be confirmed after the admissions process is completed.',
+        '',
+        'Payment is not being collected through the website at this stage. Please do not send payment until you receive official instructions from our admissions team.',
+        '',
+        'For help or changes to your details, reply to this email or contact admissions@datasphereacademy.com. Please include your registration reference.',
+        '',
+        'Thank you for choosing Datasphere Academy.',
+        'Building skills. Developing global talent.',
+        '',
+        'Datasphere Academy',
+        'datasphereacademy.com'
+      ].join('\\n')
+      const confirmation = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: senderName, to: [email], reply_to: admissionsEmail, subject: `Registration received - ${course.title}`, text: confirmationText }) })
       confirmationSent = confirmation.ok
       const confirmationBody = await confirmation.text()
       console.log(JSON.stringify({ email_type: 'learner_confirmation', ok: confirmation.ok, status: confirmation.status, response: confirmationBody.slice(0, 500) }))
-      const notification = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: fromEmail, to: [admissionsEmail], reply_to: email, subject: `New course registration — ${course.title}`, text: [`New registration received`, `Name: ${firstName} ${lastName}`, `Email: ${email}`, `Course: ${course.title}`, `Reference: ${reference}`, `WhatsApp: ${body.whatsapp || 'Not provided'}`, `Country: ${body.country || 'Not provided'}`, `Occupation: ${body.occupation || 'Not provided'}`, `Experience: ${body.experience_level || 'Not provided'}`].join('\n') }) })
+      const notificationText = [
+        'A new course registration has been received.',
+        '',
+        `Name: ${firstName} ${lastName}`,
+        `Email: ${email}`,
+        `Course: ${course.title}`,
+        `Reference: ${reference}`,
+        `WhatsApp: ${body.whatsapp || 'Not provided'}`,
+        `Country: ${body.country || 'Not provided'}`,
+        `Occupation: ${body.occupation || 'Not provided'}`,
+        `Experience: ${body.experience_level || 'Not provided'}`
+      ].join('\\n')
+      const notification = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: senderName, to: [admissionsEmail], reply_to: email, subject: `New course registration - ${course.title}`, text: notificationText }) })
       admissionsNotificationSent = notification.ok
       const notificationBody = await notification.text()
       console.log(JSON.stringify({ email_type: 'admissions_notification', ok: notification.ok, status: notification.status, response: notificationBody.slice(0, 500) }))
