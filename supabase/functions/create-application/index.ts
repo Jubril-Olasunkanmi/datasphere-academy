@@ -48,7 +48,7 @@ Deno.serve(async (request) => {
         '',
         'Datasphere Academy',
         'datasphereacademy.com'
-      ].join('\\n')
+      ].join('\n')
       const confirmation = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: senderName, to: [email], reply_to: admissionsEmail, subject: `Registration received - ${course.title}`, text: confirmationText }) })
       confirmationSent = confirmation.ok
       const confirmationBody = await confirmation.text()
@@ -64,7 +64,7 @@ Deno.serve(async (request) => {
         `Country: ${body.country || 'Not provided'}`,
         `Occupation: ${body.occupation || 'Not provided'}`,
         `Experience: ${body.experience_level || 'Not provided'}`
-      ].join('\\n')
+      ].join('\n')
       const notification = await fetch('https://api.resend.com/emails', { method: 'POST', ...base, body: JSON.stringify({ from: senderName, to: [admissionsEmail], reply_to: email, subject: `New course registration - ${course.title}`, text: notificationText }) })
       admissionsNotificationSent = notification.ok
       const notificationBody = await notification.text()
