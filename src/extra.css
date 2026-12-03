@@ -148,5 +148,7 @@ footer:before{height:1px;background:#42d5eb99}
 .faq-accordion summary span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #9fc8d0;border-radius:50%;color:#64a3b7;font-size:20px;font-weight:400;line-height:1;flex:0 0 auto;transition:transform .2s,background .2s}
 .faq-accordion details[open] summary span{transform:rotate(45deg);background:#eaf6f8}
 .faq-accordion details p{max-width:760px;margin:0;padding:0 64px 24px 20px;color:#637782;font-size:15px;line-height:1.75}
+.success-card a[href^="/checkout"]{display:none}
+.success-card a[href^="mailto:admissions@datasphereacademy.com"]{display:inline-flex}
 @media(max-width:900px){.faq-layout{grid-template-columns:1fr;gap:48px}.faq-intro{position:relative;top:auto}.faq-groups{gap:38px}}
 @media(max-width:650px){.faq-page{padding-top:58px}.faq-intro{padding:24px}.faq-group h3{font-size:21px}.faq-accordion summary{padding:18px 15px;font-size:14px}.faq-accordion details p{padding:0 45px 20px 15px;font-size:14px}}
